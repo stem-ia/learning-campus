@@ -57,7 +57,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .when b{color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);transition:background .7s,border-color .7s}
 .diagram{padding:10px 8px 6px;overflow-x:auto}
-.diagram svg{display:block;width:100%;min-width:940px;height:auto}
+.diagram #svg{display:block;width:100%;min-width:940px;height:auto}
 .colhead{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.18em;fill:var(--accent)}
 .colsub{font-family:var(--body);font-size:12px;fill:var(--mute)}
 .node{cursor:pointer;transition:opacity .35s}
@@ -157,43 +157,102 @@ h1 em{font-style:normal;color:var(--accent)}
 }
 @media (max-width:520px){.chips,.two,.day,.sp-grid{grid-template-columns:1fr}.slot{border-right:0;border-bottom:1px solid var(--line)}.wrap{padding:20px 16px 32px}}
 #mflow{display:none}
-.pclose{display:none}
+.pclose,.spc,.swipe{display:none}
+@keyframes nl{from{opacity:0;transform:translateX(-18px)}}
+@keyframes nr{from{opacity:0;transform:translateX(18px)}}
+@keyframes nu{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}75%,100%{transform:scale(1.34);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(255,210,63,.65)}100%{box-shadow:0 0 0 11px rgba(255,210,63,0)}}
+@keyframes sheet{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes vreveal{from{clip-path:circle(0px at var(--vx,50%) var(--vy,100%))}to{clip-path:circle(var(--vr,150vmax) at var(--vx,50%) var(--vy,100%))}}
+.vt *,.vt *::before,.vt *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vreveal .85s cubic-bezier(.5,0,.2,1) both}
 @media (max-width:760px){
   .wrap{padding:18px 14px 104px;gap:16px}
   .top img{height:36px}
   .hero{gap:10px}
   .lede{font-size:16px}
-  .diagram{padding:16px 14px;overflow:visible}
-  .diagram svg{display:none}
-  #mflow{display:flex;flex-direction:column;gap:12px}
-  .mh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .mh b{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-  .mh span{font-size:12.5px;color:var(--mute)}
-  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .mlist{display:grid;grid-template-columns:1fr;gap:8px}
-  .mnode{text-align:left;border:1px solid var(--line);border-left:4px solid var(--accent-2);background:var(--card);border-radius:12px;padding:10px 12px;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;color:inherit;font:inherit;transition:opacity .3s,background .3s,border-color .3s;-webkit-tap-highlight-color:transparent}
-  .mnode b{font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.25}
-  .mnode span{font-size:12px;color:var(--mute);line-height:1.3}
-  .mnode.on{background:var(--soft);border-color:var(--accent);border-left-color:var(--gold)}
+  .hero .eyebrow,.hero h1,.hero .lede{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero h1{animation-delay:.08s}.hero .lede{animation-delay:.16s}
+  .diagram{padding:18px 6px 16px;overflow:hidden}
+  .diagram #svg{display:none}
+  /* Phone diagram: an hourglass. Inputs branch into one spine, the spine runs through the campus, outputs branch off it, and a gold loop returns up both edges. */
+  #mflow{display:flex;flex-direction:column;position:relative;padding:0 12px}
+  .mlines{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+  .spine{fill:none;stroke:var(--flow);stroke-width:2.4;opacity:.75;stroke-dasharray:5 7;animation:dash 2.6s linear infinite}
+  .mlines .link{stroke-dasharray:none;animation:none;stroke-width:1.8;opacity:.85}
+  .mlines .link.on{stroke-width:3;opacity:1;stroke:var(--gold)}
+  .mlines .link.dim{opacity:.12}
+  .mlab{position:relative;z-index:1;align-self:center;display:flex;flex-direction:column;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:7px 16px 8px;text-align:center;transition:background .7s,border-color .7s}
+  .mlab b{font-family:var(--display);font-weight:800;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .mlab span{font-size:12.5px;color:var(--mute);line-height:1.3}
+  .mtree{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:9px;margin-top:16px}
+  .mnode{position:relative;z-index:1;text-align:right;border:1px solid var(--line);border-right:4px solid var(--accent-2);background:var(--bg);border-radius:12px;padding:9px 10px;min-height:52px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;
+    transition:opacity .3s,background .3s,border-color .3s;animation:nl .55s cubic-bezier(.2,.7,.2,1) backwards paused;animation-delay:var(--d,0ms)}
+  .mnode:nth-child(even){text-align:left;border-right:1px solid var(--line);border-left:4px solid var(--accent-2);animation-name:nr}
+  .mnode.wide{grid-column:1/-1;justify-self:center;width:min(100%,230px);text-align:center;border-left:1px solid var(--line);border-right:1px solid var(--line);border-top:4px solid var(--accent-2);animation-name:nu}
+  .mnode.in{animation-play-state:running}
+  .mnode b{font-family:var(--display);font-weight:700;font-size:13px;color:var(--ink);line-height:1.25;text-wrap:balance}
+  .mnode.on{background:var(--soft);border-color:var(--accent);border-right-color:var(--gold)}
+  .mnode.on:nth-child(even){border-right-color:var(--accent);border-left-color:var(--gold)}
+  .mnode.wide.on{border-left-color:var(--accent);border-right-color:var(--accent);border-top-color:var(--gold)}
   .mnode:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .mcore{display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(155deg,var(--core-a),var(--core-b));border-radius:16px;padding:14px 12px;color:#fff;text-align:center}
-  .mcore small{font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.18em;color:#9CCBEA;display:block}
-  .mcore b{font-family:var(--display);font-weight:800;font-size:22px;display:block;line-height:1.2}
-  .mcore span{font-size:13px;color:#DCE6F2}
-  .mcore i{font-style:normal;color:#FFD23F;font-size:20px;line-height:1}
-  .mloop{margin:0;font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--ink);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 12px;text-align:center}
+  .mcore{position:relative;z-index:1;align-self:center;width:228px;height:228px;margin:16px 0 14px;display:flex;align-items:center;justify-content:center;animation:pop .8s cubic-bezier(.2,.7,.2,1) backwards paused}
+  .mcore.in{animation-play-state:running}
+  .mring{position:absolute;inset:0;animation:spin 80s linear infinite}
+  .mring svg{display:block;width:100%;height:100%}
+  .mrt{font-family:var(--display);font-weight:700;font-size:9px;fill:var(--accent)}
+  [data-mode="night"] .mrt{fill:#9CCBEA}
+  .mdisc{position:relative;width:172px;height:172px;border-radius:50%;background:radial-gradient(circle at 35% 28%,var(--core-a),var(--core-b));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 34px rgba(23,28,70,.28)}
+  .mpulse{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent-2);opacity:0;animation:pulse 3.4s ease-out infinite;pointer-events:none}
+  .mpulse.b{animation-delay:1.7s}
+  .mico{width:34px;height:34px;display:block;margin-bottom:4px}
+  .mico.sun{animation:spin 26s linear infinite}
+  .mico.moon .star{animation:twinkle 2.6s ease-in-out infinite}
+  [data-mode="day"] .mico.moon,[data-mode="night"] .mico.sun{display:none}
+  .mdisc b{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;position:relative}
+  .mdisc span{font-size:13px;color:#DCE6F2;position:relative;margin-top:2px}
+  .mloop{position:relative;z-index:1;margin:26px 0 2px;display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:12.5px;line-height:1.35;color:var(--ink);background:var(--card);border:1.5px dashed var(--gold);border-radius:14px;padding:10px 14px;transition:background .7s}
+  .mloop svg{flex:none;width:24px;height:24px;color:var(--gold);animation:spin 10s linear infinite reverse}
   .switch-box{position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 62%,transparent)}
   .switch-box .when{display:none}
   .switch button{padding:12px 24px;font-size:15px}
   .panel{padding:20px 18px;min-height:0}
   .panel h2{font-size:21px}
   .pri,.inside,.dream{padding:18px 16px}
-  :root[data-sel] .panel{position:fixed;left:10px;right:10px;bottom:84px;z-index:55;max-height:46vh;overflow:auto;box-shadow:0 -10px 44px rgba(0,0,0,.32);border-color:var(--accent)}
+  :root[data-sel] .panel{position:fixed;left:10px;right:10px;bottom:84px;z-index:55;max-height:46vh;overflow:auto;padding-top:26px;box-shadow:0 -10px 44px rgba(0,0,0,.32);border-color:var(--accent);opacity:1;transform:none}
+  :root[data-sel] .panel.fade{animation:sheet .34s cubic-bezier(.2,.8,.2,1) both}
+  :root[data-sel] .panel::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line)}
   :root[data-sel] .pclose{display:flex;position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;align-items:center;justify-content:center;cursor:pointer}
   :root[data-sel] .panel h2{padding-right:40px}
+  .card.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1),background .7s,border-color .7s}
+  .card.rv.in{opacity:1;transform:none}
+  /* Rooms: a swipeable row, one room at a time */
+  .inside{overflow:hidden}
+  .inside-h{align-items:center;gap:8px 12px}
+  .inside-h h3{flex:1}
+  .inside-h p{order:3;flex-basis:100%}
+  .swipe{display:inline}
+  .spc{display:inline-flex;margin-left:auto;font-family:var(--display);font-weight:700;font-size:12px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--bg);font-variant-numeric:tabular-nums}
+  .sp-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sp-grid::-webkit-scrollbar{display:none}
+  .sp{flex:0 0 78%;scroll-snap-align:center;min-height:138px}
+  /* The day as a rail */
+  .day{grid-template-columns:1fr;padding:8px 0}
+  .day .slot{border:0;padding:13px 18px 13px 52px}
+  .day .slot::before{left:24px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .day .slot:first-child::before{top:20px}
+  .day .slot:last-child::before{bottom:auto;height:20px}
+  .day .slot::after{content:"";position:absolute;left:18px;top:15px;width:14px;height:14px;border-radius:50%;box-sizing:border-box;background:var(--card);border:2px solid var(--line);transition:background .6s,border-color .6s}
+  .day .slot.live::after{background:var(--gold);border-color:var(--gold);animation:beat 2.4s ease-out infinite}
   .foot{flex-direction:column;gap:8px}
 }
-@media (prefers-reduced-motion:reduce){.link,.loop,.ring,.ring2,.fade{animation:none}body,.card,.switch{transition:none}}
+@media (prefers-reduced-motion:reduce){.link,.loop,.ring,.ring2,.fade,.spine,.mring,.mpulse,.mico,.mico *,.mloop svg,.mnode,.mcore,.hero *,.slot::after,:root[data-sel] .panel.fade{animation:none!important}body,.card,.switch{transition:none}.card.rv{opacity:1;transform:none}}
+@media print{.mnode,.mcore{animation:none!important}.card.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -242,7 +301,7 @@ h1 em{font-style:normal;color:var(--accent)}
   </section>
 
   <section class="card inside">
-    <div class="inside-h"><h3>Inside the campus</h3><p>The same rooms, used twice. Switch the time of day to see each one change.</p></div>
+    <div class="inside-h"><h3>Inside the campus</h3><p>The same rooms, used twice. Switch the time of day to see each one change.<span class="swipe"> Swipe to see all eight.</span></p><span class="spc" id="spc" aria-hidden="true">1 / 8</span></div>
     <div class="sp-grid fade" id="spaces"></div>
   </section>
 
@@ -467,19 +526,100 @@ function draw(){
 }
 
 var mflow=document.getElementById("mflow");
-function mnode(item,kind){return '<button type="button" class="mnode" data-kind="'+kind+'" data-id="'+item.id+'"><b>'+item.t+'</b><span>'+item.s+'</span></button>';}
+var mq=window.matchMedia("(max-width:760px)");
+var io=(("IntersectionObserver" in window)&&!reduce)?new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+},{threshold:0.12,rootMargin:"0px 0px -5% 0px"}):null;
+function watch(list){Array.prototype.forEach.call(list,function(n){if(io)io.observe(n);else n.classList.add("in");});}
+
+var RING="SCHOOL BY DAY · COMMUNITY BY NIGHT · ONE BUILDING, TWO USES · STEM LEARNING CAMPUS · ";
+var SUN='<svg class="mico sun" viewBox="0 0 48 48" fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8.5" fill="#FFD23F" stroke="none"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M38.1 9.9l-4.2 4.2M14.1 33.9l-4.2 4.2"/></svg>';
+var MOON='<svg class="mico moon" viewBox="0 0 48 48" fill="#FFD23F" aria-hidden="true"><path d="M40 29.5A17 17 0 0 1 18.5 8 17 17 0 1 0 40 29.5z"/><path class="star" d="M34 7l1.9 4.6 4.6 1.9-4.6 1.9L34 20l-1.9-4.6-4.6-1.9 4.6-1.9z"/></svg>';
+var CYCLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.5 2.8v3.8h-3.8M6.5 21.2v-3.8h3.8"/></svg>';
+
+function mnode(item,kind,i,wide){
+  return '<button type="button" class="mnode'+(wide?" wide":"")+'" style="--d:'+((i%2)*70)+'ms" data-kind="'+kind+'" data-id="'+item.id+'" aria-label="'+item.t+". "+item.s+'"><b>'+item.t+'</b></button>';
+}
 function drawMobile(){
-  var m=MODE[state.mode];
-  mflow.innerHTML='<div class="mh"><b>Feeds in</b><span>expertise, partners, learners</span></div>'+
-    '<div class="mgrid">'+INPUTS.map(function(i){return mnode(i,"in");}).join("")+'</div>'+
-    '<div class="mcore"><i aria-hidden="true">&darr;</i><div><small>STEM LEARNING CAMPUS</small><b>'+m.word+'</b><span>'+m.line+'</span></div><i aria-hidden="true">&darr;</i></div>'+
-    '<div class="mh"><b>Feeds out</b><span>'+(state.mode==="day"?"what the school day produces":"what the community gains")+'</span></div>'+
-    '<div class="mlist">'+outs().map(function(o){return mnode(o,"out");}).join("")+'</div>'+
-    '<p class="mloop">The cycle continues: graduates, teachers and teams return as mentors and partners.</p>';
+  var m=MODE[state.mode], O=outs(), odd=O.length%2===1;
+  mflow.innerHTML='<svg class="mlines" aria-hidden="true"></svg>'+
+    '<div class="mlab" id="mlab-in"><b>Feeds in</b><span>expertise, partners, learners</span></div>'+
+    '<div class="mtree">'+INPUTS.map(function(it,i){return mnode(it,"in",i,false);}).join("")+'</div>'+
+    '<div class="mcore" id="mcore"><div class="mring"><svg viewBox="-114 -114 228 228" aria-hidden="true"><defs><path id="mrp" d="M0,-101A101,101 0 1,1 -0.01,-101"/></defs><text class="mrt"><textPath href="#mrp">'+RING+'</textPath></text></svg></div>'+
+      '<div class="mdisc"><i class="mpulse"></i><i class="mpulse b"></i>'+SUN+MOON+'<b>'+m.word+'</b><span>'+m.line+'</span></div></div>'+
+    '<div class="mlab" id="mlab-out"><b>Feeds out</b><span>'+(state.mode==="day"?"what the school day produces":"what the community gains")+'</span></div>'+
+    '<div class="mtree">'+O.map(function(o,i){return mnode(o,"out",i,odd&&i===O.length-1);}).join("")+'</div>'+
+    '<p class="mloop" id="mloop">'+CYCLE+'<span>The cycle continues: graduates, teachers and teams return as mentors and partners.</span></p>';
   mflow.querySelectorAll(".mnode").forEach(function(b){b.addEventListener("click",function(){
     var kind=b.getAttribute("data-kind"), id=b.getAttribute("data-id");
-    state.sel=(state.sel&&state.sel.kind===kind&&state.sel.id===id)?null:{kind:kind,id:id};update();});});
+    state.sel=(state.sel&&state.sel.kind===kind&&state.sel.id===id)?null:{kind:kind,id:id};update();
+    /* keep the tapped item clear of the details sheet */
+    if(state.sel&&mq.matches){var r=b.getBoundingClientRect(), vh=window.innerHeight;
+      if(r.bottom>vh*0.46||r.top<70) window.scrollBy({top:r.top-vh*0.2,behavior:reduce?"auto":"smooth"});}
+  });});
+  watch(mflow.querySelectorAll(".mnode,.mcore"));
+  layoutMobile();
 }
+
+/* Draws the phone diagram's lines from where the buttons actually sit, so it holds at any width. */
+function layoutMobile(){
+  var s=mflow.querySelector(".mlines");
+  if(!s||!mflow.offsetParent) return;
+  while(s.firstChild)s.removeChild(s.firstChild);
+  var W=mflow.clientWidth, H=mflow.clientHeight, cx=W/2, R=14;
+  s.setAttribute("viewBox","0 0 "+W+" "+H);
+  function B(e){return {l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,cy:e.offsetTop+e.offsetHeight/2};}
+  function f(n){return Math.round(n*10)/10;}
+  var li=B(mflow.querySelector("#mlab-in")), co=B(mflow.querySelector("#mcore")), lp=B(mflow.querySelector("#mloop"));
+  var cyc=co.cy, disc=86, ring=(co.b-co.t)/2;
+  var defs=el("defs",{}), mk=el("marker",{id:"marr",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"});
+  mk.appendChild(el("path",{d:"M0 0 10 5 0 10z",style:"fill:var(--gold)"}));defs.appendChild(mk);
+  var lines=el("g",{}), dots=el("g",{});
+  var nodes=mflow.querySelectorAll(".mnode"), lastOut=null, idx=0;
+  s.appendChild(defs);
+  lines.appendChild(el("path",{"class":"spine",d:"M"+f(cx)+" "+f(li.b)+"V"+f(cyc-ring+2)}));
+  nodes.forEach(function(n,i){
+    var b=B(n), kind=n.getAttribute("data-kind"), id=n.getAttribute("data-id"), wide=n.classList.contains("wide");
+    var left=b.r<cx+1, xe=left?b.r:b.l, y=b.cy, d, track, pid="mp-"+kind+"-"+id;
+    if(kind==="in"){
+      d="M"+f(xe)+" "+f(y)+"Q"+f(cx)+" "+f(y)+" "+f(cx)+" "+f(y+R);
+      track=d+"V"+f(cyc-disc);
+    }else if(wide){
+      d="M"+f(cx)+" "+f(b.t-R)+"V"+f(b.t);
+      track="M"+f(cx)+" "+f(cyc+disc)+"V"+f(b.t);
+    }else{
+      d="M"+f(cx)+" "+f(y-R)+"Q"+f(cx)+" "+f(y)+" "+f(xe)+" "+f(y);
+      track="M"+f(cx)+" "+f(cyc+disc)+"V"+f(y-R)+"Q"+f(cx)+" "+f(y)+" "+f(xe)+" "+f(y);
+    }
+    if(kind==="out") lastOut={b:b,wide:wide};
+    var br=el("path",{"class":"link",d:d});br.setAttribute("data-"+kind,id);lines.appendChild(br);
+    var tp=el("path",{id:pid,d:track,fill:"none",stroke:"none"});defs.appendChild(tp);
+    if(!reduce){
+      var len=tp.getTotalLength?tp.getTotalLength():300;
+      var dot=el("circle",{"class":"dot",r:3});dot.setAttribute("data-"+kind,id);
+      var am=el("animateMotion",{dur:Math.max(2.4,len/62).toFixed(2)+"s",repeatCount:"indefinite",begin:(-(idx*0.83)).toFixed(2)+"s"});
+      var mp=el("mpath",{});mp.setAttributeNS("http://www.w3.org/1999/xlink","href","#"+pid);mp.setAttribute("href","#"+pid);
+      am.appendChild(mp);dot.appendChild(am);dots.appendChild(dot);idx++;
+    }
+  });
+  if(lastOut){
+    var end=lastOut.wide?lastOut.b.t-R:lastOut.b.cy-R;
+    lines.appendChild(el("path",{"class":"spine",d:"M"+f(cx)+" "+f(cyc+ring-2)+"V"+f(end)}));
+    /* the return loop: down into the label, then back up both edges to the top */
+    var x0=3, x1=W-3, q=9, ty=li.cy;
+    if(lastOut.wide) lines.appendChild(el("path",{"class":"loop",d:"M"+f(cx)+" "+f(lastOut.b.b)+"V"+f(lp.t)}));
+    lines.appendChild(el("path",{"class":"loop","marker-end":"url(#marr)",d:"M"+f(lp.l)+" "+f(lp.cy)+"Q"+x0+" "+f(lp.cy)+" "+x0+" "+f(lp.cy-q)+"V"+f(ty+q)+"Q"+x0+" "+f(ty)+" "+(x0+q)+" "+f(ty)+"H"+f(li.l-7)}));
+    lines.appendChild(el("path",{"class":"loop","marker-end":"url(#marr)",d:"M"+f(lp.r)+" "+f(lp.cy)+"Q"+x1+" "+f(lp.cy)+" "+x1+" "+f(lp.cy-q)+"V"+f(ty+q)+"Q"+x1+" "+f(ty)+" "+(x1-q)+" "+f(ty)+"H"+f(li.r+7)}));
+  }
+  s.appendChild(lines);s.appendChild(dots);
+  /* fit the ring text to one full turn */
+  var tx=mflow.querySelector(".mrt");
+  if(tx&&tx.getComputedTextLength){tx.style.letterSpacing="0px";var L=tx.getComputedTextLength();
+    if(L>0)tx.style.letterSpacing=((2*Math.PI*101-3-L)/RING.length).toFixed(3)+"px";}
+  paint();
+}
+var layT=null;
+function relayout(){clearTimeout(layT);layT=setTimeout(layoutMobile,90);}
 
 function addDots(parent,pathId,kind,id,i){
   for(var k=0;k<2;k++){
@@ -500,7 +640,7 @@ function paint(){
     g.classList.toggle("dim",!!(r&&!hit&&!chosen));
     g.setAttribute("aria-pressed",chosen?"true":"false");
   });
-  svg.querySelectorAll(".link,.dot").forEach(function(p){
+  document.querySelectorAll("#svg .link,#svg .dot,#mflow .link,#mflow .dot").forEach(function(p){
     var i=p.getAttribute("data-in"), o=p.getAttribute("data-out");
     var hit=r&&((i&&r.ins[i])||(o&&r.outs[o]));
     p.classList.toggle("on",!!hit&&p.classList.contains("link"));
@@ -570,8 +710,32 @@ document.getElementById("chips").innerHTML=PRI.map(function(p){
   return '<button type="button" class="chip'+(p.wide?" wide":"")+'" data-id="'+p.id+'" aria-pressed="false">'+p.label+'<span></span></button>';}).join("");
 document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
   var id=c.getAttribute("data-id");state.sel=(state.sel&&state.sel.kind==="pri"&&state.sel.id===id)?null:{kind:"pri",id:id};update();});});
-document.getElementById("btn-day").addEventListener("click",function(){setMode("day");});
-document.getElementById("btn-night").addEventListener("click",function(){setMode("night");});
+/* On a phone the new time of day opens out from the button that was tapped. */
+function go(md,btn){
+  if(md===state.mode) return;
+  var root=document.documentElement;
+  if(!mq.matches||reduce||!document.startViewTransition){setMode(md);return;}
+  var r=btn.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+  var far=Math.sqrt(Math.pow(Math.max(x,window.innerWidth-x),2)+Math.pow(Math.max(y,window.innerHeight-y),2));
+  root.style.setProperty("--vx",x+"px");root.style.setProperty("--vy",y+"px");root.style.setProperty("--vr",Math.ceil(far)+"px");
+  root.classList.add("vt");
+  function done(){root.classList.remove("vt");}
+  try{document.startViewTransition(function(){setMode(md);}).finished.then(done,done);}
+  catch(e){done();setMode(md);}
+}
+document.getElementById("btn-day").addEventListener("click",function(){go("day",this);});
+document.getElementById("btn-night").addEventListener("click",function(){go("night",this);});
+var spaces=document.getElementById("spaces"), spc=document.getElementById("spc"), spT=false;
+spaces.addEventListener("scroll",function(){
+  if(spT) return; spT=true;
+  requestAnimationFrame(function(){spT=false;
+    var c=spaces.firstElementChild; if(!c) return;
+    var step=c.offsetWidth+10, n=Math.min(SPACES.length,Math.max(1,Math.round(spaces.scrollLeft/step)+1));
+    spc.textContent=n+" / "+SPACES.length;});
+},{passive:true});
+if(io&&mq.matches){var rv=document.querySelectorAll(".pri,.dream,.inside,.day");rv.forEach(function(n){n.classList.add("rv");});watch(rv);}
+if(window.ResizeObserver) new ResizeObserver(relayout).observe(mflow); else window.addEventListener("resize",relayout);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(relayout);
 svg.addEventListener("click",function(){if(state.sel){state.sel=null;update();}});
 setMode(location.hash==="#night"?"night":"day");
 })();
