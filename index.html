@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STEM Learning Campus Model</title>
-<meta name="description" content="STEM Learning Campus: school by day, community by night. An interactive look at how the campus works.">
+<meta name="description" content="STEM Learning Campus: a kindergarten to Grade 12 STEM school by day, a community STEM space by night. An interactive look at how the campus works.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#171C46">
 <style>
@@ -266,7 +266,7 @@ h1 em{font-style:normal;color:var(--accent)}
     <div>
       <div class="eyebrow">How the campus works</div>
       <h1>STEM Learning <em>Campus</em></h1>
-      <p class="lede">School by day, community by night. Expertise, partners and learners flow into one building. Skills, teachers, teams and opportunity flow back out to Alberta.</p>
+      <p class="lede">School by day, community by night. A kindergarten to Grade 12 STEM campus where expertise, partners and learners flow into one building. Skills, teachers, teams and opportunity flow back out to Alberta.</p>
     </div>
     <div class="switch-box">
       <div class="switch" role="group" aria-label="Time of day">
@@ -400,18 +400,18 @@ var OUT={
 };
 
 var MODE={
- day:{word:"By day",line:"A STEM high school",when:"<b>School day</b> · 8:30 a.m. to 3:30 p.m.",
-  k:"The campus by day",h:"A working STEM high school that others can learn from",
-  p:"Partners bring expertise into classrooms. Students leave with skills, credit and direction. Visiting teachers leave having watched integrated STEM taught live.",
+ day:{word:"By day",line:"A K-12 STEM school",when:"<b>School day</b> · 8:30 a.m. to 3:30 p.m.",
+  k:"The campus by day",h:"A working K-12 STEM school that others can learn from",
+  p:"Kindergarten to Grade 12 on one site: STEM Innovation Academy's first elementary school, with a junior high and a high school. Older students mentor younger ones. Partners bring expertise into classrooms. Students leave with skills, credit and direction. Visiting teachers leave having watched integrated STEM taught live.",
   live:[0]},
  night:{word:"By night",line:"A STEM studio for Calgary",when:"<b>After 3:30 p.m.</b> · evenings, weekends, holidays",
   k:"The campus by night",h:"The same labs open to the community, with students in the lead",
-  p:"The building stays in use. Students run robotics, a tech help desk and camps. Teachers train here. Teams from across the city have a place to build.",
+  p:"The building stays in use. Students run robotics, a tech help desk and camps. Clubs and camps run for every age. Teachers train here. Teams from across the city have a place to build.",
   live:[1,2,3]}
 };
 
 var SLOTS=[
- {i:"School day",b:"STEM IA students and staff",p:"Our same rigorous STEM program, with demonstration classrooms for visiting educators."},
+ {i:"School day",b:"STEM IA students and staff",p:"Our same rigorous STEM program, from kindergarten to Grade 12, with demonstration classrooms for visiting educators."},
  {i:"After school · 3:30 to 6",b:"Students from STEM IA and other schools",p:"Clubs, robotics build sessions, homework and mentoring."},
  {i:"Evenings",b:"Educators, families, community teams",p:"Professional learning, community robotics, dual credit, open studio."},
  {i:"Weekends and holidays",b:"Everyone",p:"Community learning opportunities: camps, competitions, hackathons, summer institutes."}
@@ -532,7 +532,7 @@ var io=(("IntersectionObserver" in window)&&!reduce)?new IntersectionObserver(fu
 },{threshold:0.12,rootMargin:"0px 0px -5% 0px"}):null;
 function watch(list){Array.prototype.forEach.call(list,function(n){if(io)io.observe(n);else n.classList.add("in");});}
 
-var RING="SCHOOL BY DAY · COMMUNITY BY NIGHT · ONE BUILDING, TWO USES · STEM LEARNING CAMPUS · ";
+var RING="SCHOOL BY DAY · COMMUNITY BY NIGHT · ONE BUILDING, TWO USES · KINDERGARTEN TO GRADE 12 · ";
 var SUN='<svg class="mico sun" viewBox="0 0 48 48" fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8.5" fill="#FFD23F" stroke="none"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M38.1 9.9l-4.2 4.2M14.1 33.9l-4.2 4.2"/></svg>';
 var MOON='<svg class="mico moon" viewBox="0 0 48 48" fill="#FFD23F" aria-hidden="true"><path d="M40 29.5A17 17 0 0 1 18.5 8 17 17 0 1 0 40 29.5z"/><path class="star" d="M34 7l1.9 4.6 4.6 1.9-4.6 1.9L34 20l-1.9-4.6-4.6-1.9 4.6-1.9z"/></svg>';
 var CYCLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.5 2.8v3.8h-3.8M6.5 21.2v-3.8h3.8"/></svg>';
